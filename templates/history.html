@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alert History - Alerts System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-bell"></i> Alerts System
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="/summary">
+                    <i class="fas fa-chart-pie me-1"></i>Summary
+                </a>
+                <a class="nav-link" href="/pocs">
+                    <i class="fas fa-users me-1"></i>POCs
+                </a>
+                <a class="nav-link" href="/checklists">
+                    <i class="fas fa-list-check me-1"></i>Checklists
+                </a>
+                <a class="nav-link" href="/assign">
+                    <i class="fas fa-link me-1"></i>Assignments
+                </a>
+                <a class="nav-link" href="/alerts">
+                    <i class="fas fa-paper-plane me-1"></i>Alerts
+                </a>
+                <a class="nav-link" href="/history">
+                    <i class="fas fa-history me-1"></i>History
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-md-12">
+                <h1><i class="fas fa-history"></i> Alert History</h1>
+                <p class="lead">View alert history for all POCs</p>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5><i class="fas fa-users"></i> Select POC to View History</h5>
+                    </div>
+                    <div class="card-body">
+                        {% if pocs %}
+                            <div class="row">
+                                {% for poc in pocs %}
+                                    <div class="col-md-4 mb-3">
+                                        <div class="card">
+                                            <div class="card-body text-center">
+                                                <h6 class="card-title">{{ poc.name }}</h6>
+                                                <p class="card-text text-muted">{{ poc.email }}</p>
+                                                <a href="/history/{{ poc.id }}" class="btn btn-primary btn-sm">
+                                                    <i class="fas fa-history"></i> View History
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        {% else %}
+                            <div class="text-center py-4">
+                                <i class="fas fa-users fa-3x text-muted mb-3"></i>
+                                <h5 class="text-muted">No POCs Found</h5>
+                                <p class="text-muted">Create POCs first to view their alert history</p>
+                                <a href="/pocs" class="btn btn-primary">
+                                    <i class="fas fa-plus"></i> Create POC
+                                </a>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

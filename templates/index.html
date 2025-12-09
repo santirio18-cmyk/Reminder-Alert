@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alerts System Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #4f46e5;
+            --primary-dark: #3730a3;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --info-color: #06b6d4;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-400: #9ca3af;
+            --gray-500: #6b7280;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --gray-900: #111827;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--gray-50);
+            color: var(--gray-800);
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            border: none;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            transition: all 0.2s ease;
+            border-radius: 8px;
+            margin: 0 4px;
+        }
+        
+        .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-1px);
+        }
+        
+        .card {
+            border: none;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+        
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        .stat-card.success {
+            border-left-color: var(--success-color);
+        }
+        
+        .stat-card.warning {
+            border-left-color: var(--warning-color);
+        }
+        
+        .stat-card.info {
+            border-left-color: var(--info-color);
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-icon {
+            font-size: 3rem;
+            opacity: 0.8;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            padding: 12px 24px;
+            transition: all 0.2s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(79, 70, 229, 0.3);
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, var(--success-color) 0%, #059669 100%);
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+        
+        .btn-warning {
+            background: linear-gradient(135deg, var(--warning-color) 0%, #d97706 100%);
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+        
+        .btn-info {
+            background: linear-gradient(135deg, var(--info-color) 0%, #0891b2 100%);
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 4rem 0;
+            margin-bottom: 3rem;
+            border-radius: 0 0 24px 24px;
+        }
+        
+        .hero-title {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+        
+        .quick-action-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .quick-action-card:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-4px);
+        }
+        
+        .quick-action-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .recent-item {
+            padding: 1rem;
+            border-radius: 12px;
+            margin-bottom: 0.5rem;
+            background: white;
+            border-left: 4px solid var(--primary-color);
+            transition: all 0.2s ease;
+        }
+        
+        .recent-item:hover {
+            transform: translateX(4px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .badge {
+            border-radius: 8px;
+            font-weight: 600;
+            padding: 6px 12px;
+        }
+        
+        .alert {
+            border: none;
+            border-radius: 12px;
+            border-left: 4px solid;
+        }
+        
+        .alert-success {
+            border-left-color: var(--success-color);
+            background-color: #f0fdf4;
+        }
+        
+        .alert-danger {
+            border-left-color: var(--danger-color);
+            background-color: #fef2f2;
+        }
+        
+        .alert-warning {
+            border-left-color: var(--warning-color);
+            background-color: #fffbeb;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .stat-number {
+                font-size: 2rem;
+            }
+            
+            .stat-icon {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-bell me-2"></i>Alerts System
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <div class="navbar-nav ms-auto">
+                    <a class="nav-link" href="/summary">
+                        <i class="fas fa-chart-pie me-1"></i>Summary
+                    </a>
+                    <a class="nav-link" href="/pocs">
+                        <i class="fas fa-users me-1"></i>POCs
+                    </a>
+                    <a class="nav-link" href="/checklists">
+                        <i class="fas fa-list-check me-1"></i>Checklists
+                    </a>
+                    <a class="nav-link" href="/assign">
+                        <i class="fas fa-link me-1"></i>Assignments
+                    </a>
+                    <a class="nav-link" href="/schedule">
+                        <i class="fas fa-calendar-alt me-1"></i>Schedule
+                    </a>
+                    <a class="nav-link" href="/alerts">
+                        <i class="fas fa-paper-plane me-1"></i>Alerts
+                    </a>
+                    <a class="nav-link" href="/history">
+                        <i class="fas fa-history me-1"></i>History
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="hero-section">
+        <div class="container text-center">
+            <h1 class="hero-title">Monthly Checklist Alerts</h1>
+            <p class="hero-subtitle">Streamline your monthly compliance and security reviews</p>
+            <a href="/alerts" class="btn btn-light btn-lg">
+                <i class="fas fa-paper-plane me-2"></i>Send Alerts Now
+            </a>
+        </div>
+    </div>
+
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ 'danger' if category == 'error' else 'warning' if category == 'warning' else 'success' }} alert-dismissible fade show">
+                        <i class="fas fa-{{ 'exclamation-triangle' if category == 'error' else 'exclamation-circle' if category == 'warning' else 'check-circle' }} me-2"></i>
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- Statistics Cards -->
+        <div class="row mb-5">
+            <div class="col-md-3 mb-4">
+                <div class="card stat-card">
+                    <div class="card-body text-center">
+                        <i class="fas fa-users stat-icon text-primary"></i>
+                        <div class="stat-number text-primary">{{ pocs|length }}</div>
+                        <h5 class="card-title">Points of Contact</h5>
+                        <p class="card-text text-muted">Active POCs in system</p>
+                        <a href="/pocs" class="btn btn-primary btn-sm">
+                            <i class="fas fa-eye me-1"></i>Manage
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="card stat-card success">
+                    <div class="card-body text-center">
+                        <i class="fas fa-list-check stat-icon text-success"></i>
+                        <div class="stat-number text-success">{{ checklists|length }}</div>
+                        <h5 class="card-title">Checklists</h5>
+                        <p class="card-text text-muted">Monthly checklists</p>
+                        <a href="/checklists" class="btn btn-success btn-sm">
+                            <i class="fas fa-eye me-1"></i>Manage
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="card stat-card warning">
+                    <div class="card-body text-center">
+                        <i class="fas fa-bell stat-icon text-warning"></i>
+                        <div class="stat-number text-warning">Ready</div>
+                        <h5 class="card-title">Alert System</h5>
+                        <p class="card-text text-muted">Send monthly alerts</p>
+                        <a href="/alerts" class="btn btn-warning btn-sm">
+                            <i class="fas fa-paper-plane me-1"></i>Send
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="card stat-card info">
+                    <div class="card-body text-center">
+                        <i class="fas fa-chart-line stat-icon text-info"></i>
+                        <div class="stat-number text-info">Active</div>
+                        <h5 class="card-title">System Status</h5>
+                        <p class="card-text text-muted">All systems operational</p>
+                        <a href="/history" class="btn btn-info btn-sm">
+                            <i class="fas fa-history me-1"></i>View History
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <h2 class="mb-4">
+                    <i class="fas fa-bolt text-warning me-2"></i>Quick Actions
+                </h2>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="quick-action-card">
+                    <i class="fas fa-user-plus quick-action-icon"></i>
+                    <h5>Add POC</h5>
+                    <p class="text-muted">Create new Point of Contact</p>
+                    <a href="/pocs" class="btn btn-primary">
+                        <i class="fas fa-plus me-1"></i>Add POC
+                    </a>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="quick-action-card">
+                    <i class="fas fa-list-plus quick-action-icon"></i>
+                    <h5>Create Checklist</h5>
+                    <p class="text-muted">Add new monthly checklist</p>
+                    <a href="/checklists" class="btn btn-success">
+                        <i class="fas fa-plus me-1"></i>Create
+                    </a>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="quick-action-card">
+                    <i class="fas fa-link quick-action-icon"></i>
+                    <h5>Assign Checklist</h5>
+                    <p class="text-muted">Link POCs to checklists</p>
+                    <a href="/assign" class="btn btn-info">
+                        <i class="fas fa-link me-1"></i>Assign
+                    </a>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="quick-action-card">
+                    <i class="fas fa-paper-plane quick-action-icon"></i>
+                    <h5>Send Alerts</h5>
+                    <p class="text-muted">Trigger monthly alerts</p>
+                    <a href="/alerts" class="btn btn-warning">
+                        <i class="fas fa-paper-plane me-1"></i>Send Now
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-users me-2"></i>Recent POCs
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        {% if pocs %}
+                            {% for poc in pocs[:5] %}
+                                <div class="recent-item">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <strong>{{ poc.name }}</strong>
+                                            <br>
+                                            <small class="text-muted">{{ poc.email }}</small>
+                                        </div>
+                                        <div>
+                                            <span class="badge bg-primary">{{ poc.department or 'General' }}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        {% else %}
+                            <div class="text-center py-4">
+                                <i class="fas fa-users fa-3x text-muted mb-3"></i>
+                                <h5 class="text-muted">No POCs Found</h5>
+                                <p class="text-muted">Create your first POC to get started</p>
+                                <a href="/pocs" class="btn btn-primary">
+                                    <i class="fas fa-plus me-1"></i>Add POC
+                                </a>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-list-check me-2"></i>Recent Checklists
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        {% if checklists %}
+                            {% for checklist in checklists[:5] %}
+                                <div class="recent-item">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <strong>{{ checklist.title }}</strong>
+                                            <br>
+                                            <small class="text-muted">{{ checklist.description or 'No description' }}</small>
+                                        </div>
+                                        <div>
+                                            <span class="badge bg-success">{{ checklist.checklist_type }}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        {% else %}
+                            <div class="text-center py-4">
+                                <i class="fas fa-list-check fa-3x text-muted mb-3"></i>
+                                <h5 class="text-muted">No Checklists Found</h5>
+                                <p class="text-muted">Create your first checklist to get started</p>
+                                <a href="/checklists" class="btn btn-success">
+                                    <i class="fas fa-plus me-1"></i>Create Checklist
+                                </a>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

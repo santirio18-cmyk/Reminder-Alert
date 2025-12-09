@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Send Alerts - Alerts System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #4f46e5;
+            --primary-dark: #3730a3;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --info-color: #06b6d4;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-400: #9ca3af;
+            --gray-500: #6b7280;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --gray-900: #111827;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--gray-50);
+            color: var(--gray-800);
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            border: none;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            transition: all 0.2s ease;
+            border-radius: 8px;
+            margin: 0 4px;
+        }
+        
+        .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-1px);
+        }
+        
+        .card {
+            border: none;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+        
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            padding: 12px 24px;
+            transition: all 0.2s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(79, 70, 229, 0.3);
+        }
+        
+        .btn-warning {
+            background: linear-gradient(135deg, var(--warning-color) 0%, #d97706 100%);
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            padding: 16px 32px;
+            font-size: 1.1rem;
+        }
+        
+        .btn-warning:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(245, 158, 11, 0.3);
+        }
+        
+        .btn-info {
+            background: linear-gradient(135deg, var(--info-color) 0%, #0891b2 100%);
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+        
+        .alert {
+            border: none;
+            border-radius: 12px;
+            border-left: 4px solid;
+        }
+        
+        .alert-success {
+            border-left-color: var(--success-color);
+            background-color: #f0fdf4;
+        }
+        
+        .alert-danger {
+            border-left-color: var(--danger-color);
+            background-color: #fef2f2;
+        }
+        
+        .alert-warning {
+            border-left-color: var(--warning-color);
+            background-color: #fffbeb;
+        }
+        
+        .alert-info {
+            border-left-color: var(--info-color);
+            background-color: #f0f9ff;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, var(--warning-color) 0%, #d97706 100%);
+            color: white;
+            padding: 3rem 0;
+            margin-bottom: 3rem;
+            border-radius: 0 0 24px 24px;
+        }
+        
+        .hero-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            height: 100%;
+        }
+        
+        .feature-card:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-4px);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .status-indicator {
+            display: inline-flex;
+            align-items: center;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        .status-active {
+            background-color: #f0fdf4;
+            color: var(--success-color);
+            border: 2px solid var(--success-color);
+        }
+        
+        .status-ready {
+            background-color: #fffbeb;
+            color: var(--warning-color);
+            border: 2px solid var(--warning-color);
+        }
+        
+        .config-item {
+            padding: 1rem;
+            border-radius: 12px;
+            background: white;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--info-color);
+        }
+        
+        .step-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            border-radius: 12px;
+            background: white;
+            margin-bottom: 0.5rem;
+            border-left: 4px solid var(--success-color);
+        }
+        
+        .step-number {
+            background: linear-gradient(135deg, var(--success-color) 0%, #059669 100%);
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin-right: 1rem;
+            flex-shrink: 0;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-bell me-2"></i>Alerts System
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <div class="navbar-nav ms-auto">
+                    <a class="nav-link" href="/summary">
+                        <i class="fas fa-chart-pie me-1"></i>Summary
+                    </a>
+                    <a class="nav-link" href="/pocs">
+                        <i class="fas fa-users me-1"></i>POCs
+                    </a>
+                    <a class="nav-link" href="/checklists">
+                        <i class="fas fa-list-check me-1"></i>Checklists
+                    </a>
+                    <a class="nav-link" href="/assign">
+                        <i class="fas fa-link me-1"></i>Assignments
+                    </a>
+                    <a class="nav-link" href="/alerts">
+                        <i class="fas fa-paper-plane me-1"></i>Alerts
+                    </a>
+                    <a class="nav-link" href="/history">
+                        <i class="fas fa-history me-1"></i>History
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="hero-section">
+        <div class="container text-center">
+            <h1 class="hero-title">
+                <i class="fas fa-paper-plane me-3"></i>Send Monthly Alerts
+            </h1>
+            <p class="hero-subtitle">Trigger automated email alerts to all assigned POCs</p>
+        </div>
+    </div>
+
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ 'danger' if category == 'error' else 'warning' if category == 'warning' else 'success' }} alert-dismissible fade show">
+                        <i class="fas fa-{{ 'exclamation-triangle' if category == 'error' else 'exclamation-circle' if category == 'warning' else 'check-circle' }} me-2"></i>
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- Main Alert Action -->
+        <div class="row mb-5">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header bg-warning text-white">
+                        <h4 class="mb-0">
+                            <i class="fas fa-rocket me-2"></i>Send Alerts Now
+                        </h4>
+                    </div>
+                    <div class="card-body">
+                        <p class="lead mb-4">Click the button below to send monthly checklist alerts to all assigned POCs.</p>
+                        
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle me-2"></i>
+                            <strong>What happens when you send alerts:</strong>
+                            <ul class="mb-0 mt-2">
+                                <li>System finds all active POCs</li>
+                                <li>Gets their assigned checklists</li>
+                                <li>Sends HTML formatted emails</li>
+                                <li>Logs all alerts in history</li>
+                            </ul>
+                        </div>
+                        
+                        <form method="POST" action="/alerts/trigger" onsubmit="return confirm('Are you sure you want to send alerts to all POCs? This will send real emails!')">
+                            <button type="submit" class="btn btn-warning btn-lg">
+                                <i class="fas fa-paper-plane me-2"></i>Send Alerts Now
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-check-circle me-2"></i>System Status
+                        </h5>
+                    </div>
+                    <div class="card-body text-center">
+                        <div class="status-indicator status-active mb-3">
+                            <i class="fas fa-check me-2"></i>Email Service Active
+                        </div>
+                        <div class="status-indicator status-ready mb-3">
+                            <i class="fas fa-bell me-2"></i>Ready to Send
+                        </div>
+                        <p class="text-muted small">All systems operational and ready to send alerts</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Email Features -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <h3 class="mb-4">
+                    <i class="fas fa-envelope text-primary me-2"></i>Email Features
+                </h3>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="feature-card">
+                    <i class="fas fa-paint-brush feature-icon"></i>
+                    <h5>HTML Formatting</h5>
+                    <p class="text-muted">Beautiful, professional email templates</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="feature-card">
+                    <i class="fas fa-list feature-icon"></i>
+                    <h5>Checklist Items</h5>
+                    <p class="text-muted">Clear list of all checklist items</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="feature-card">
+                    <i class="fas fa-exclamation-triangle feature-icon"></i>
+                    <h5>Mandatory Items</h5>
+                    <p class="text-muted">Highlighted mandatory tasks</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="feature-card">
+                    <i class="fas fa-mobile-alt feature-icon"></i>
+                    <h5>Mobile Friendly</h5>
+                    <p class="text-muted">Responsive design for all devices</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Email Configuration -->
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-cog me-2"></i>Current Configuration
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="config-item">
+                            <strong><i class="fas fa-envelope me-2"></i>Sender Email:</strong>
+                            <span class="text-muted">santirio18@gmail.com</span>
+                        </div>
+                        <div class="config-item">
+                            <strong><i class="fas fa-server me-2"></i>SMTP Server:</strong>
+                            <span class="text-muted">smtp.gmail.com:587</span>
+                        </div>
+                        <div class="config-item">
+                            <strong><i class="fas fa-shield-alt me-2"></i>Security:</strong>
+                            <span class="text-muted">TLS Encryption</span>
+                        </div>
+                        <div class="config-item">
+                            <strong><i class="fas fa-check-circle me-2"></i>Status:</strong>
+                            <span class="text-success">Real Email Mode Active</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-list-ol me-2"></i>How It Works
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="step-item">
+                            <div class="step-number">1</div>
+                            <div>System scans all active POCs</div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-number">2</div>
+                            <div>Retrieves assigned checklists</div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-number">3</div>
+                            <div>Generates personalized emails</div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-number">4</div>
+                            <div>Sends via Gmail SMTP</div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-number">5</div>
+                            <div>Logs results in history</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
